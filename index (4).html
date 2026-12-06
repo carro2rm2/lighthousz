@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freight Audit Intelligence | Prototype</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#17243a;--muted:#69778c;--line:#e4eaf2;--navy:#10233f;--blue:#2864dc;--teal:#0b8f83;--red:#c94b55;--amber:#b87916;--green:#16835e;--shadow:0 8px 24px rgba(26,48,79,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px max(22px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#47c7b2,#3678ed);display:grid;place-items:center;font-weight:800;color:white}
+.brand h1{font-size:17px;margin:0}.brand p{font-size:11px;color:#aebbd0;margin:4px 0 0}.demo{font-size:11px;border:1px solid #61728b;padding:7px 10px;border-radius:20px;color:#dce6f5;white-space:nowrap}
+main{max-width:1200px;margin:26px auto;padding:0 22px 50px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--blue);font-weight:800}.intro h2{font-size:26px;margin:7px 0}.intro p{margin:0;color:var(--muted);font-size:13px;max-width:650px;line-height:1.5}
+.pill{background:#e8f5f2;color:#087c70;padding:8px 11px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.metric{padding:17px}.metric .label{font-size:11px;color:var(--muted);font-weight:650}.metric .value{font-size:27px;font-weight:800;margin:8px 0 4px;letter-spacing:-.6px}.metric .sub{font-size:11px;color:var(--muted)}.up{color:var(--green)}.warn{color:var(--amber)}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:15px;margin-bottom:15px}.panel{padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h3{font-size:15px;margin:0}.small{font-size:11px;color:var(--muted)}
+.chart{height:165px;display:flex;align-items:flex-end;gap:12px;padding:12px 4px 0;border-bottom:1px solid var(--line);position:relative}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}.bar{width:min(36px,75%);background:linear-gradient(180deg,#64a4ff,#2864dc);border-radius:6px 6px 2px 2px;min-height:5px}.bar.alert{background:linear-gradient(180deg,#f2bd68,#c98a28)}.bar-label{font-size:10px;color:var(--muted)}.bar-value{font-size:10px;color:var(--muted)}
+.insight{background:#f1f6ff;border:1px solid #dce8ff;border-radius:10px;padding:12px;margin-top:13px;font-size:12px;line-height:1.45}.insight strong{color:#214fa8}
+.carrier-list{display:flex;flex-direction:column;gap:13px}.carrier{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.carrier-name{font-size:12px;font-weight:700}.carrier-meta{font-size:10px;color:var(--muted);margin-top:3px}.rate{font-size:12px;font-weight:800}.track{grid-column:1/-1;height:7px;background:#edf1f6;border-radius:10px;overflow:hidden}.fill{height:100%;border-radius:10px;background:#3b82df}.fill.high{background:#d79a3e}
+.table-panel{padding:0;overflow:hidden}.table-top{padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.filters{display:flex;gap:8px;align-items:center}select,input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:white;color:var(--ink);font-size:11px}
+table{width:100%;border-collapse:collapse}th{text-align:left;padding:11px 15px;background:#f8fafd;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:750}td{padding:13px 15px;border-top:1px solid var(--line);font-size:11px}tbody tr{cursor:pointer}tbody tr:hover{background:#f7faff}tbody tr.selected{background:#eef4ff}.mono{font-variant-numeric:tabular-nums;font-weight:700}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750}.flag{background:#fff1e2;color:#a9650c}.pass{background:#e8f6ef;color:#16754f}.review{background:#fcebed;color:#b23d49}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.detail{min-height:215px}.detail h3{margin-bottom:13px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-box{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:11px}.detail-box span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail-box strong{font-size:13px}.check{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.check:last-child{border:0}.check b{font-size:10px}.good{color:var(--green)}.bad{color:var(--red)}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#8793a5;font-size:10px;margin-top:22px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout,.bottom{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}header{padding:17px 20px}main{padding:0 14px 35px}.table-panel{overflow-x:auto}table{min-width:680px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">FA</div><div><h1>Freight Audit Intelligence</h1><p>EXCEPTION MONITORING & AUDIT QUALITY</p></div></div><div class="demo">INDEPENDENT CONCEPT DEMO · SYNTHETIC DATA</div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">Operations intelligence</div><h2>Audit quality at a glance</h2><p>Monitor carrier billing patterns, investigate exceptions, and spot changes in audit outcomes before they become recurring leakage.</p></div><div class="pill">● Demo environment · No live integrations</div></section>
+<section class="grid">
+<div class="card metric"><div class="label">BILLS MONITORED</div><div class="value" id="bills">1,284</div><div class="sub">Across 8 sample carriers</div></div>
+<div class="card metric"><div class="label">EXCEPTIONS FLAGGED</div><div class="value" id="exceptions">37</div><div class="sub"><span class="warn">2.9%</span> of monitored bills</div></div>
+<div class="card metric"><div class="label">POTENTIAL OVERCHARGES</div><div class="value" id="exposure">$18,460</div><div class="sub">Illustrative amount requiring review</div></div>
+<div class="card metric"><div class="label">REPEAT PATTERN ALERTS</div><div class="value">6</div><div class="sub"><span class="up">3 carriers</span> with recurring patterns</div></div>
+</section>
+<section class="layout">
+<div class="panel"><div class="panel-head"><h3>Exception trend</h3><span class="small">Last 7 processing days</span></div><div class="chart" id="chart"></div><div class="insight"><strong>Signal detected:</strong> exception volume increased over the last two processing days. Review carrier-level changes before adjusting any automated audit rules.</div></div>
+<div class="panel"><div class="panel-head"><h3>Carrier exception rate</h3><span class="small">Sample data</span></div><div class="carrier-list" id="carriers"></div><div class="note">Rates are illustrative and should be interpreted alongside shipment mix, lane, accessorial rules, and invoice volume.</div></div>
+</section>
+<section class="panel table-panel">
+<div class="table-top"><div><h3>Exception investigation queue</h3><div class="small" style="margin-top:4px">Select a bill to inspect the evidence and audit checks</div></div><div class="filters"><select id="statusFilter"><option value="all">All bills</option><option value="flagged">Flagged only</option><option value="pass">Passed only</option></select><input id="search" placeholder="Search BOL or carrier..."></div></div>
+<table><thead><tr><th>Bill / BOL</th><th>Carrier</th><th>Issue detected</th><th>Variance</th><th>Audit status</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section class="bottom">
+<div class="panel detail"><div class="panel-head"><h3 id="detailTitle">Selected bill</h3><span class="small" id="detailCarrier">Choose a row above</span></div><div id="detailBody"></div></div>
+<div class="panel"><div class="panel-head"><h3>Audit evidence</h3><span class="small">Explainable checks</span></div><div id="checks"></div><div class="note">This prototype uses deterministic sample rules, not machine learning. In a production workflow, each flag should link to source documents, rate confirmations, TMS events, and an auditable decision record.</div></div>
+</section>
+<footer>Concept prototype built independently for discussion · All company, carrier, invoice, and financial records shown here are fictional.</footer>
+</main>
+<script>
+const bills=[
+{id:"BOL-84721",carrier:"Northstar Freight",issue:"Detention overage",variance:340,status:"Flagged",date:"Dec 05",detail:"Carrier billed 4.0 hours of detention; sample TMS event record supports 2.5 hours.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge calculation","Pass"],["Detention vs. arrival/departure","Flag"],["Duplicate invoice scan","Pass"]]},
+{id:"BOL-84735",carrier:"Blue Ridge Transport",issue:"Duplicate submission",variance:1280,status:"Flagged",date:"Dec 05",detail:"Invoice reference and amount match a previously processed bill in the sample payment ledger.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge calculation","Pass"],["Invoice/payment history match","Flag"],["Accessorial authorization","Pass"]]},
+{id:"BOL-84742",carrier:"MetroHaul Logistics",issue:"Fuel surcharge variance",variance:186,status:"Flagged",date:"Dec 04",detail:"Billed fuel surcharge is 18.2%; sample contract schedule indicates 16.5% for this lane and period.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge schedule","Flag"],["Detention authorization","Pass"],["Duplicate invoice scan","Pass"]]},
+{id:"BOL-84756",carrier:"Northstar Freight",issue:"No discrepancy",variance:0,status:"Passed",date:"Dec 04",detail:"Sample line items match the rate confirmation and recorded shipment events.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge calculation","Pass"],["Accessorial authorization","Pass"],["Duplicate invoice scan","Pass"]]},
+{id:"BOL-84763",carrier:"Pioneer Cargo",issue:"Unapproved lumper fee",variance:425,status:"Flagged",date:"Dec 03",detail:"A lumper fee appears on the carrier bill, but the sample authorization record contains no matching approval.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge calculation","Pass"],["Lumper fee authorization","Flag"],["Duplicate invoice scan","Pass"]]},
+{id:"BOL-84770",carrier:"Blue Ridge Transport",issue:"No discrepancy",variance:0,status:"Passed",date:"Dec 03",detail:"All modeled checks passed against the sample reference records.",checks:[["Linehaul vs. contracted rate","Pass"],["Fuel surcharge calculation","Pass"],["Accessorial authorization","Pass"],["Duplicate invoice scan","Pass"]]},
+{id:"BOL-84788",carrier:"MetroHaul Logistics",issue:"Mileage mismatch",variance:212,status:"Flagged",date:"Dec 02",detail:"Billed mileage is 7.4% above the sample contracted lane distance; route context requires review.",checks:[["Linehaul rate","Pass"],["Billed vs. contracted mileage","Flag"],["Fuel surcharge calculation","Pass"],["Duplicate invoice scan","Pass"]]}
+];
+const carrierData=[["Northstar Freight",8.1,74],["Blue Ridge Transport",6.8,62],["MetroHaul Logistics",5.9,54],["Pioneer Cargo",3.2,30],["Summit Carriers",1.8,17]];
+let selected=bills[0];
+function money(n){return n===0?"—":"$"+n.toLocaleString("en-US")}
+function renderRows(){
+ const f=document.getElementById("statusFilter").value,q=document.getElementById("search").value.toLowerCase();
+ const list=bills.filter(b=>(f==="all"||(f==="flagged"&&b.status==="Flagged")||(f==="pass"&&b.status==="Passed"))&&(b.id.toLowerCase().includes(q)||b.carrier.toLowerCase().includes(q)));
+ document.getElementById("rows").innerHTML=list.map(b=>`<tr class="${selected.id===b.id?"selected":""}" data-id="${b.id}"><td class="mono">${b.id}<div class="small">${b.date}</div></td><td>${b.carrier}</td><td>${b.issue}</td><td class="mono">${money(b.variance)}</td><td><span class="status ${b.status==="Flagged"?"flag":"pass"}">${b.status}</span></td></tr>`).join("");
+ document.querySelectorAll("tbody tr").forEach(tr=>tr.addEventListener("click",()=>{selected=bills.find(b=>b.id===tr.dataset.id);renderRows();renderDetail()}));
+}
+function renderDetail(){
+ document.getElementById("detailTitle").textContent=selected.id;
+ document.getElementById("detailCarrier").textContent=selected.carrier+" · "+selected.date;
+ document.getElementById("detailBody").innerHTML=`<p style="font-size:12px;line-height:1.5;color:#526176;margin:0 0 13px">${selected.detail}</p><div class="detail-grid"><div class="detail-box"><span>Potential variance</span><strong>${money(selected.variance)}</strong></div><div class="detail-box"><span>Recommended next step</span><strong>${selected.status==="Flagged"?"Human review":"No action indicated"}</strong></div></div>`;
+ document.getElementById("checks").innerHTML=selected.checks.map(c=>`<div class="check"><span>${c[0]}</span><b class="${c[1]==="Pass"?"good":"bad"}">${c[1]==="Pass"?"✓ PASS":"! FLAG"}</b></div>`).join("");
+}
+function renderCarriers(){document.getElementById("carriers").innerHTML=carrierData.map(c=>`<div class="carrier"><div><div class="carrier-name">${c[0]}</div><div class="carrier-meta">${c[2]} bills reviewed</div></div><div class="rate">${c[1].toFixed(1)}%</div><div class="track"><div class="fill ${c[1]>6?"high":""}" style="width:${c[1]*10}%"></div></div></div>`).join("")}
+function renderChart(){let vals=[3,4,3,5,4,7,9],days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];document.getElementById("chart").innerHTML=vals.map((v,i)=>`<div class="bar-wrap"><div class="bar-value">${v}</div><div class="bar ${i>=5?"alert":""}" style="height:${v*11}px"></div><div class="bar-label">${days[i]}</div></div>`).join("")}
+document.getElementById("statusFilter").addEventListener("change",renderRows);
+document.getElementById("search").addEventListener("input",renderRows);
+renderRows();renderDetail();renderCarriers();renderChart();
+</script>
+</body>
+</html>
